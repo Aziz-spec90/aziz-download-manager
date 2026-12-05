@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+build-win/
+dist/
+*.azpart
+.venv/
+venv/
