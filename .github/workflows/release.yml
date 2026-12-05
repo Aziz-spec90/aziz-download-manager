@@ -1,0 +1,68 @@
+# Builds the Windows installer and publishes a GitHub release when you push a version tag:
+#   git tag v1.2.0 && git push origin v1.2.0
+# (The tag must match VERSION in aziz/__init__.py.)
+# You can also run it by hand from the Actions tab ("Run workflow") to get the files
+# as a download without publishing a release.
+name: Build and release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 nsis zip unzip
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt py-rattler
+
+      - name: Check the tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          APP=$(python -c "import aziz; print(aziz.VERSION)")
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$APP" != "$TAG" ]; then echo "Tag v$TAG doesn't match VERSION $APP in aziz/__init__.py"; exit 1; fi
+
+      - name: Run tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -m tests.test_engine
+          python -m tests.test_manager
+          python -m tests.test_filetype
+
+      - name: Build the Windows installer
+        run: bash installer/build_windows.sh dist
+
+      - name: Keep the files (Actions tab → this run → Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AzizDM-windows
+          path: dist/*
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Aziz Download Manager ${{ github.ref_name }}
+          body_path: dist/RELEASE_NOTES.md
+          files: |
+            dist/AzizDM-Setup.exe
+            dist/AzizDM-Portable.zip
+            dist/AzizDM-Extension.zip
+            dist/AzizDM-Extension-ChromeStore.zip
+            dist/SHA256SUMS.txt
