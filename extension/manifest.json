@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Aziz Download Manager",
+  "version": "1.2.0",
+  "description": "Send downloads, links, torrents, videos and images to Aziz Download Manager.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Aziz Download Manager",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["downloads", "contextMenus", "cookies", "storage", "notifications", "tabs"],
+  "host_permissions": ["<all_urls>"]
+}

@@ -1,0 +1,138 @@
+Aziz Download Manager - third-party software notices
+======================================================
+
+Aziz Download Manager is free software under the MIT License (see LICENSE.txt).
+It includes the programs and libraries listed below, each under its own license.
+The license texts are in the 'licenses' folder next to this file.
+
+LGPL components (Qt/PySide6, FFmpeg, LAME, mpg123, GLib, Cairo, Pango, librsvg,
+libiconv and others marked LGPL below) are used unmodified as separate DLLs or
+programs. You may replace them with your own builds. Their complete source code is
+available from the links below. If a link stops working, open an issue on Aziz
+Download Manager's GitHub page and we will provide the source code for at least
+three years after the release you received.
+
+FFmpeg is built without GPL components (LGPL configuration, from conda-forge).
+
+Component              Version         License / where to get the source
+---------------------  --------------  ----------------------------------------
+aom                    3.15.3          BSD-2-Clause
+                                       https://github.com/conda-forge/aom-feedstock (built by conda-forge; package aom-3.15.3-pl5321h06fc181_0.conda)
+brotli                 1.2.1           MIT
+                                       https://github.com/google/brotli
+bzip2                  1.0.8           bzip2-1.0.6
+                                       https://github.com/conda-forge/bzip2-feedstock (built by conda-forge; package bzip2-1.0.8-h0ad9c76_10.conda)
+cairo                  1.18.6          LGPL-2.1-only OR MPL-1.1
+                                       https://github.com/conda-forge/cairo-feedstock (built by conda-forge; package cairo-1.18.6-h26ed7c7_2.conda)
+certifi                2026.11.20      MPL-2.0
+                                       https://github.com/certifi/python-certifi
+charset-normalizer     3.5.3           MIT
+                                       https://github.com/jawah/charset_normalizer
+Deno                   2.9.8           MIT
+                                       https://github.com/denoland/deno (its third-party notices are listed in that repository)
+ffmpeg                 9.1.0           LGPL-2.1-or-later
+                                       https://github.com/conda-forge/ffmpeg-feedstock (built by conda-forge; package ffmpeg-9.1.0-lgpl_h02a2a8d_801.conda)
+fontconfig             2.18.4          MIT
+                                       https://github.com/conda-forge/fontconfig-feedstock (built by conda-forge; package fontconfig-2.18.4-hbf4c354_0.conda)
+fribidi                1.0.18          LGPL-2.1-or-later
+                                       https://github.com/conda-forge/fribidi-feedstock (built by conda-forge; package fribidi-1.0.18-hfd05255_0.conda)
+gdk-pixbuf             2.44.8          LGPL-2.1-or-later
+                                       https://github.com/conda-forge/gdk-pixbuf-feedstock (built by conda-forge; package gdk-pixbuf-2.44.8-haad7461_4.conda)
+graphite2              1.3.15          LGPL-2.0-or-later
+                                       https://github.com/conda-forge/graphite2-feedstock (built by conda-forge; package graphite2-1.3.15-h5112557_1.conda)
+icu                    79.1            MIT
+                                       https://github.com/conda-forge/icu-feedstock (built by conda-forge; package icu-79.1-h5112557_0.conda)
+idna                   3.21            BSD-3-Clause
+                                       https://github.com/kjd/idna
+lame                   4.0             LGPL-2.0-only
+                                       https://github.com/conda-forge/lame-feedstock (built by conda-forge; package lame-4.0-h0c5f640_1.conda)
+libbrotlicommon        1.2.1           MIT
+                                       https://github.com/conda-forge/libbrotlicommon-feedstock (built by conda-forge; package libbrotlicommon-1.2.1-hf02afa3_1.conda)
+libbrotlidec           1.2.1           MIT
+                                       https://github.com/conda-forge/libbrotlidec-feedstock (built by conda-forge; package libbrotlidec-1.2.1-h84f9c24_1.conda)
+libbrotlienc           1.2.1           MIT
+                                       https://github.com/conda-forge/libbrotlienc-feedstock (built by conda-forge; package libbrotlienc-1.2.1-he2a975b_1.conda)
+libdav1d7              1.5.5           BSD-2-Clause
+                                       https://github.com/conda-forge/libdav1d7-feedstock (built by conda-forge; package libdav1d7-1.5.5-h7a3f0e1_0.conda)
+libexpat               2.9.0           MIT
+                                       https://github.com/conda-forge/libexpat-feedstock (built by conda-forge; package libexpat-2.9.0-hac47afa_0.conda)
+libffi                 3.7.0           MIT
+                                       https://github.com/conda-forge/libffi-feedstock (built by conda-forge; package libffi-3.7.0-h3d046cb_1.conda)
+libfreetype6           2.15.0          GPL-2.0-only OR FTL
+                                       https://github.com/conda-forge/libfreetype6-feedstock (built by conda-forge; package libfreetype6-2.15.0-h4182333_0.conda)
+libglib                2.90.2          LGPL-2.1-or-later
+                                       https://github.com/conda-forge/libglib-feedstock (built by conda-forge; package libglib-2.90.2-h7c262e9_0.conda)
+libharfbuzz            15.2.0          MIT
+                                       https://github.com/conda-forge/libharfbuzz-feedstock (built by conda-forge; package libharfbuzz-15.2.0-h9acc90c_0.conda)
+libhwy                 1.4.0           Apache-2.0 OR BSD-3-Clause
+                                       https://github.com/conda-forge/libhwy-feedstock (built by conda-forge; package libhwy-1.4.0-h2419aca_2.conda)
+libiconv               1.18            LGPL-2.1-only
+                                       https://github.com/conda-forge/libiconv-feedstock (built by conda-forge; package libiconv-1.18-hc1393d2_3.conda)
+libintl                0.22.5          LGPL-2.1-or-later
+                                       https://github.com/conda-forge/libintl-feedstock (built by conda-forge; package libintl-0.22.5-h5728263_4.conda)
+libjpeg-turbo          3.2.1           IJG AND BSD-3-Clause AND Zlib
+                                       https://github.com/conda-forge/libjpeg-turbo-feedstock (built by conda-forge; package libjpeg-turbo-3.2.1-hfd05255_0.conda)
+libjxl                 0.13.0          BSD-3-Clause
+                                       https://github.com/conda-forge/libjxl-feedstock (built by conda-forge; package libjxl-0.13.0-h932607e_0.conda)
+liblzma                5.8.3           0BSD
+                                       https://github.com/conda-forge/liblzma-feedstock (built by conda-forge; package liblzma-5.8.3-hfd05255_1.conda)
+libmpdec               4.0.0           BSD-2-Clause
+                                       https://github.com/conda-forge/libmpdec-feedstock (built by conda-forge; package libmpdec-4.0.0-hfd05255_2.conda)
+libogg                 1.3.5           BSD-3-Clause
+                                       https://github.com/conda-forge/libogg-feedstock (built by conda-forge; package libogg-1.3.5-h2466b09_1.conda)
+libopus                1.6.1           BSD-3-Clause
+                                       https://github.com/conda-forge/libopus-feedstock (built by conda-forge; package libopus-1.6.1-h6a83c73_1.conda)
+libpango               1.58.2          LGPL-2.1-or-later
+                                       https://github.com/conda-forge/libpango-feedstock (built by conda-forge; package libpango-1.58.2-h02b4fad_3.conda)
+libpng                 1.6.59          zlib-acknowledgement
+                                       https://github.com/conda-forge/libpng-feedstock (built by conda-forge; package libpng-1.6.59-hdc8cecf_0.conda)
+librsvg                2.62.4          LGPL-2.1-or-later
+                                       https://github.com/conda-forge/librsvg-feedstock (built by conda-forge; package librsvg-2.62.4-h5506a08_0.conda)
+libsqlite              3.54.1          blessing
+                                       https://github.com/conda-forge/libsqlite-feedstock (built by conda-forge; package libsqlite-3.54.1-hf5d6505_101.conda)
+libtorrent             2.1.3           BSD-3-Clause
+                                       https://github.com/arvidn/libtorrent
+libvorbis              1.3.7           BSD-3-Clause
+                                       https://github.com/conda-forge/libvorbis-feedstock (built by conda-forge; package libvorbis-1.3.7-h5112557_2.conda)
+libwebp-base           1.6.0           BSD-3-Clause
+                                       https://github.com/conda-forge/libwebp-base-feedstock (built by conda-forge; package libwebp-base-1.6.0-h4d5522a_1.conda)
+libxml2-16             2.15.4          MIT
+                                       https://github.com/conda-forge/libxml2-16-feedstock (built by conda-forge; package libxml2-16-2.15.4-hff74698_2.conda)
+libzlib                1.3.2           Zlib
+                                       https://github.com/conda-forge/libzlib-feedstock (built by conda-forge; package libzlib-1.3.2-hfd05255_3.conda)
+mpg123                 1.33.7          LGPL-2.1-only
+                                       https://github.com/conda-forge/mpg123-feedstock (built by conda-forge; package mpg123-1.33.7-ha58212f_1.conda)
+openh264               2.7.0           BSD-2-Clause
+                                       https://github.com/conda-forge/openh264-feedstock (built by conda-forge; package openh264-2.7.0-h1eab103_0.conda)
+openssl                3.6.5           Apache-2.0
+                                       https://github.com/conda-forge/openssl-feedstock (built by conda-forge; package openssl-3.6.5-hf411b9b_0.conda)
+pcre2                  10.49           BSD-3-Clause
+                                       https://github.com/conda-forge/pcre2-feedstock (built by conda-forge; package pcre2-10.49-h8466c1e_0.conda)
+pixman                 0.46.4          MIT
+                                       https://github.com/conda-forge/pixman-feedstock (built by conda-forge; package pixman-0.46.4-h5112557_3.conda)
+pycryptodomex          3.24.2          BSD, Public Domain
+                                       https://github.com/Legrandin/pycryptodome/
+PySide6_Essentials     6.12.1          LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+                                       https://pyside.org
+python                 3.13.18         Python-2.0
+                                       https://github.com/conda-forge/python-feedstock (built by conda-forge; package python-3.13.18-h254dcb4_100_cp313.conda)
+Qt 6 (inside PySide6)                  LGPL-3.0-only
+                                       https://download.qt.io/official_releases/qt/ and https://download.qt.io/official_releases/QtForPython/
+requests               2.34.2          Apache-2.0
+                                       https://github.com/psf/requests
+shiboken6              6.12.1          LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+                                       https://pyside.org
+svt-av1                4.3.0           BSD-2-Clause
+                                       https://github.com/conda-forge/svt-av1-feedstock (built by conda-forge; package svt-av1-4.3.0-hac47afa_0.conda)
+urllib3                2.8.0           MIT
+                                       https://github.com/urllib3/urllib3
+vc14_runtime           14.51.36247     LicenseRef-MicrosoftVisualCpp2015-2022Runtime
+                                       https://github.com/conda-forge/vc14_runtime-feedstock (built by conda-forge; package vc14_runtime-14.51.36247-hb06f545_44.conda)
+vcomp14                14.51.36247     LicenseRef-MicrosoftVisualCpp2015-2022Runtime
+                                       https://github.com/conda-forge/vcomp14-feedstock (built by conda-forge; package vcomp14-14.51.36247-h1c3f1cb_44.conda)
+websockets             17.4            BSD-3-Clause
+                                       https://github.com/python-websockets/websockets
+yt-dlp                 2026.11.23      Unlicense
+                                       https://github.com/yt-dlp/yt-dlp
+yt-dlp-ejs             0.8.0           Unlicense AND MIT AND ISC
+                                       https://github.com/yt-dlp/ejs

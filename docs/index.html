@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aziz Download Manager: fast, free downloads for Windows</title>
+<meta name="description" content="A free download manager for Windows. Splits files across many connections, resumes after restarts, saves videos from YouTube and 1,800 other sites, and downloads torrents. No ads, no serial key.">
+<meta property="og:title" content="Aziz Download Manager">
+<meta property="og:description" content="Fast, free downloads for Windows. No ads, no serial key.">
+<meta property="og:image" content="screenshot.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E1A33;
+    --ink-soft: #46526b;
+    --paper: #EEF2F8;
+    --panel: #FFFFFF;
+    --signal: #2563EB;
+    --signal-dark: #1B4FC4;
+    --lane: #9DB7F5;
+    --lane-track: #DCE4F2;
+    --amber: #E8A33D;
+    --amber-wash: #FDF3E3;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--body);
+  }
+  a { color: var(--signal-dark); text-underline-offset: 0.18em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .prose { max-width: 38em; }
+
+  /* ---------- header */
+  header.top { padding: 22px 0; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 1.05rem/1 var(--display); color: var(--ink); text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  .top nav a { color: var(--ink-soft); text-decoration: none; margin-left: 22px; font-size: 0.95rem; white-space: nowrap; }
+  .top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* ---------- hero */
+  .hero { padding: 48px 0 28px; }
+  h1 {
+    font: 800 clamp(2.6rem, 6.4vw, 5.2rem)/0.98 var(--display);
+    letter-spacing: -0.03em;
+    margin: 0 0 22px;
+    max-width: 11em;
+  }
+  .lede { font-size: 1.2rem; color: var(--ink-soft); max-width: 34em; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--signal); color: #fff; text-decoration: none;
+    font: 700 1.15rem/1 var(--display);
+    padding: 18px 26px; border-radius: 14px;
+    box-shadow: 0 1px 0 rgba(14,26,51,.25), 0 8px 24px -10px rgba(37,99,235,.7);
+  }
+  .btn:hover { background: var(--signal-dark); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .meta { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.45; }
+  .meta strong { color: var(--ink); }
+  .alt { font-size: 0.95rem; color: var(--ink-soft); margin-top: 14px; }
+
+  /* ---------- the lanes: a file being fetched by eight connections */
+  .lanes {
+    margin: 46px 0 8px;
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 22px 24px 18px;
+    box-shadow: 0 1px 0 rgba(14,26,51,.06);
+  }
+  .lanes-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; font-size: 0.95rem; }
+  .lanes-head .file { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lanes-head .speed { white-space: nowrap; }
+  .lanes-head .speed { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .track { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .lane { position: relative; height: 14px; background: var(--lane-track); border-radius: 4px; overflow: hidden; }
+  .lane i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--signal); border-radius: 4px; }
+  .lane b { position: absolute; inset: 0 0 0 auto; width: 0; background: var(--lane); }
+  .lanes-caption { margin: 12px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* ---------- screenshot */
+  .shot { margin: 56px 0 0; }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    border-radius: 12px;
+    box-shadow: 0 30px 60px -30px rgba(14,26,51,.55), 0 0 0 1px rgba(14,26,51,.08);
+  }
+
+  /* ---------- sections */
+  section.block { padding: 84px 0 0; }
+  h2 { font: 700 clamp(1.7rem, 3.2vw, 2.4rem)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 14px; }
+  h3 { font: 700 1.15rem/1.3 var(--display); margin: 0 0 6px; }
+
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 56px; margin-top: 34px; }
+  .features div { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .features p { margin: 0; color: var(--ink-soft); }
+
+  .steps { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 18px; counter-reset: step; }
+  .steps li {
+    display: grid; grid-template-columns: 56px 1fr; gap: 18px;
+    background: var(--panel); border-radius: 16px; padding: 22px 24px;
+  }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    font: 800 2rem/1 var(--display); color: var(--signal);
+  }
+  .steps p { margin: 0; color: var(--ink-soft); }
+  .steps .warn {
+    margin-top: 14px; background: var(--amber-wash); border-left: 4px solid var(--amber);
+    border-radius: 6px; padding: 12px 16px; color: var(--ink);
+  }
+  kbd {
+    font: 700 0.9em var(--body); background: var(--paper); border: 1px solid #c9d3e5;
+    border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; white-space: nowrap;
+  }
+
+  details { background: var(--panel); border-radius: 14px; padding: 0 22px; margin-top: 10px; }
+  details[open] { padding-bottom: 18px; }
+  summary { cursor: pointer; padding: 18px 0; font: 700 1.05rem/1.35 var(--display); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; font-weight: 500; color: var(--signal); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 10px; color: var(--ink-soft); max-width: 44em; }
+  .faq { margin-top: 26px; }
+
+  footer { margin-top: 96px; padding: 34px 0 48px; border-top: 1px solid #cdd6e6; color: var(--ink-soft); font-size: 0.92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; }
+  footer nav a { margin-right: 20px; }
+
+  @media (max-width: 720px) {
+    .top nav a:not(.gh) { display: none; }
+    .brand { font-size: 0.98rem; }
+    .hero { padding-top: 26px; }
+    .features { grid-template-columns: 1fr; }
+    .steps li { grid-template-columns: 1fr; gap: 6px; }
+    .btn { width: 100%; justify-content: center; }
+    .track { gap: 3px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.png" alt="">Aziz Download Manager</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#install">How to install</a>
+      <a href="#faq">Questions</a>
+      <a class="gh js-repo" href="https://github.com">Source code</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Downloads, split eight ways.</h1>
+      <p class="lede">Aziz is a free download manager for Windows. It fetches each file over many
+        connections at once, picks up where it left off after a restart, and saves videos from
+        YouTube and about 1,800 other sites. No ads, no serial key.</p>
+      <div class="cta">
+        <a class="btn js-setup" href="https://github.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></svg>
+          Download for Windows
+        </a>
+        <div class="meta"><strong class="js-version">Free</strong><br>
+          <span class="js-details">Windows 10 and 11, 64-bit</span></div>
+      </div>
+      <p class="alt">Prefer not to install? Get the <a class="js-portable" href="https://github.com">portable version</a>.</p>
+
+      <div class="lanes" role="img" aria-label="Illustration: one file being downloaded over eight connections at once. When a connection finishes, it takes over half of the slowest remaining part.">
+        <div class="lanes-head"><span class="file">ubuntu-24.04-desktop-amd64.iso</span><span class="speed js-lane-speed">8 connections</span></div>
+        <div class="track" aria-hidden="true">
+          <div class="lane"><i></i><b></b></div><div class="lane"><i></i><b></b></div>
+          <div class="lane"><i></i><b></b></div><div class="lane"><i></i><b></b></div>
+          <div class="lane"><i></i><b></b></div><div class="lane"><i></i><b></b></div>
+          <div class="lane"><i></i><b></b></div><div class="lane"><i></i><b></b></div>
+        </div>
+        <p class="lanes-caption">Each connection fetches its own part of the file. When one finishes early, it takes
+          over half of the slowest part, so all eight keep working until the very end.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="screenshot.png" width="1240" height="520" alt="The Aziz Download Manager window, showing several downloads in progress with their speed and time left.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <div class="features">
+        <div><h3>Fast downloads</h3><p>Up to 32 connections per file, with every connection kept busy to the end.</p></div>
+        <div><h3>Pause and resume</h3><p>Stop any time, even restart your PC. Expired links are refreshed automatically, and if the file changed on the website, Aziz starts again instead of giving you a broken file.</p></div>
+        <div><h3>YouTube and video sites</h3><p>Choose the quality, up to 4K, or save just the audio as MP3. Playlists, pages with a video, and streaming video all work.</p></div>
+        <div><h3>Torrents</h3><p>Open magnet links and .torrent files, pick which files you want, and start watching a video before it finishes.</p></div>
+        <div><h3>Works with your browser</h3><p>An extension for Chrome, Edge and Brave hands downloads to Aziz. Files behind a sign-in still work.</p></div>
+        <div><h3>Tidy and in control</h3><p>Files are sorted into Video, Music, Documents and Programs folders. Set a speed limit, a queue, or a time to start at night.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="install">
+    <div class="wrap">
+      <h2>How to install</h2>
+      <p class="prose">It takes about a minute. Aziz installs for your Windows account only, so you won't be asked for an administrator password.</p>
+      <ol class="steps">
+        <li><div><h3>Download the installer</h3>
+          <p>Click <a class="js-setup" href="https://github.com">Download for Windows</a>. You'll get <strong>AzizDM-Setup.exe</strong>, about 90 MB.</p></div></li>
+        <li><div><h3>Open it</h3>
+          <p>Double-click the file and follow the steps.</p>
+          <p class="warn">Windows may show <strong>"Windows protected your PC"</strong>. This happens with new apps that
+            aren't code-signed yet. Click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</p></div></li>
+        <li><div><h3>Add the browser extension (optional)</h3>
+          <p>Download <a class="js-extension" href="https://github.com">AzizDM-Extension.zip</a> and unzip it. In Chrome, open
+            <kbd>chrome://extensions</kbd> (in Edge, <kbd>edge://extensions</kbd>), turn on <strong>Developer mode</strong>,
+            click <strong>Load unpacked</strong> and choose the unzipped folder.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>Is it really free?</summary>
+          <p>Yes. There's no trial, no serial key, no ads and no paid version. The source code is public under the MIT License.</p></details>
+        <details><summary>Is it safe? Why does Windows warn me?</summary>
+          <p>Windows warns about any new app that isn't code-signed, which costs money and isn't yet available to individual developers in every country. The full source code is on GitHub for anyone to check, and every release lists SHA-256 checksums so you can confirm your download wasn't altered.</p></details>
+        <details><summary>Does it collect my data?</summary>
+          <p>No. There are no accounts, no analytics and no tracking. Read the <a href="privacy.html">privacy policy</a>.</p></details>
+        <details><summary>A YouTube video won't download. What can I do?</summary>
+          <p>Open <strong>Settings → Video sites</strong> and click <strong>Update video-site support now</strong>. YouTube changes often, and Aziz usually updates itself within a day. Videos protected with DRM (like Netflix) can't be downloaded.</p></details>
+        <details><summary>Can I download anything I like?</summary>
+          <p>Only download files, videos and torrents you have the right to. Many sites' terms limit downloading, and other people in a torrent can see your IP address.</p></details>
+        <details><summary>Does it work on Mac or Linux?</summary>
+          <p>The ready-made installer is for Windows 10 and 11. People comfortable with Python can run it from the source code on other systems.</p></details>
+        <details><summary>Something went wrong. Where do I report it?</summary>
+          <p>Open an issue on <a class="js-issues" href="https://github.com">GitHub</a>. If Aziz won't start, attach the file <kbd>%APPDATA%\AzizDM\error.log</kbd>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a class="js-repo" href="https://github.com">Source code</a>
+      <a class="js-releases" href="https://github.com">All versions</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="js-notices" href="https://github.com">Licenses</a>
+    </nav>
+    <span>Aziz Download Manager is free software under the MIT License.</span>
+  </div>
+</footer>
+
+<script>
+  // Works out the GitHub repository from the page address (you.github.io/repo/),
+  // so the download buttons always point at the newest release. To host the page
+  // somewhere else, write the repository here, e.g. "yourname/aziz-download-manager".
+  const REPO_OVERRIDE = "";
+
+  function detectRepo() {
+    if (REPO_OVERRIDE) return REPO_OVERRIDE;
+    const host = location.hostname;
+    if (!host.endsWith(".github.io")) return null;
+    const owner = host.replace(/\.github\.io$/, "");
+    const first = location.pathname.split("/").filter(Boolean)[0];
+    return owner + "/" + (first && !first.endsWith(".html") ? first : host);
+  }
+
+  const repo = detectRepo();
+  if (repo) {
+    const gh = "https://github.com/" + repo;
+    const latest = gh + "/releases/latest/download/";
+    const set = (sel, url) => document.querySelectorAll(sel).forEach(a => a.href = url);
+    set(".js-setup", latest + "AzizDM-Setup.exe");
+    set(".js-portable", latest + "AzizDM-Portable.zip");
+    set(".js-extension", latest + "AzizDM-Extension.zip");
+    set(".js-repo", gh);
+    set(".js-releases", gh + "/releases");
+    set(".js-issues", gh + "/issues");
+    set(".js-notices", gh + "/blob/main/THIRD_PARTY_NOTICES.txt");
+
+    fetch("https://api.github.com/repos/" + repo + "/releases/latest")
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(rel => {
+        const setup = (rel.assets || []).find(a => a.name === "AzizDM-Setup.exe");
+        const when = new Date(rel.published_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+        document.querySelector(".js-version").textContent = "Version " + rel.tag_name.replace(/^v/, "");
+        document.querySelector(".js-details").textContent =
+          (setup ? Math.round(setup.size / 1048576) + " MB, " : "") + "released " + when + ". Windows 10 and 11, 64-bit.";
+      })
+      .catch(() => {});
+  }
+
+  // The lanes: eight connections fill their parts at different speeds; when one finishes,
+  // it takes over half of the slowest remaining part (drawn in the lighter blue).
+  (function lanes() {
+    const lanes = [...document.querySelectorAll(".lane")];
+    const speedEl = document.querySelector(".js-lane-speed");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { lanes.forEach(l => l.querySelector("i").style.width = "100%"); speedEl.textContent = "Done"; return; }
+    const speed = [1.0, 0.55, 0.8, 0.35, 0.9, 0.6, 0.45, 0.75];
+    const done = new Array(8).fill(0);       // own part done, 0..1
+    const helped = new Array(8).fill(0);     // share of this lane finished by a helper, 0..1
+    let t0 = null;
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      const dt = Math.min(0.05, (t - (frame.last || t)) / 1000); frame.last = t;
+      let total = 0;
+      for (let i = 0; i < 8; i++) {
+        const remaining = 1 - done[i] - helped[i];
+        if (remaining > 0) done[i] = Math.min(1 - helped[i], done[i] + speed[i] * 0.42 * dt);
+        if (done[i] + helped[i] >= 1 && speed[i] > 0) {
+          // finished: help the lane with the most left
+          let worst = -1, most = 0.08;
+          for (let j = 0; j < 8; j++) { const r = 1 - done[j] - helped[j]; if (r > most) { most = r; worst = j; } }
+          if (worst >= 0) { helped[worst] += speed[i] * 0.42 * dt; }
+        }
+        total += done[i] + helped[i];
+        lanes[i].querySelector("i").style.width = (done[i] * 100) + "%";
+        lanes[i].querySelector("b").style.width = (Math.min(helped[i], 1 - done[i]) * 100) + "%";
+      }
+      const pct = Math.min(100, total / 8 * 100);
+      speedEl.textContent = pct >= 99.9 ? "Done in " + ((t - t0) / 1000).toFixed(1) + " s" : Math.floor(pct) + "%, 8 connections";
+      if (pct < 99.9) requestAnimationFrame(frame);
+    }
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); requestAnimationFrame(frame); } });
+    io.observe(document.querySelector(".lanes"));
+  })();
+</script>
+</body>
+</html>

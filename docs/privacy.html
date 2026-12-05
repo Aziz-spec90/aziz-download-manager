@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy: Aziz Download Manager</title><link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap" rel="stylesheet">
+<style>
+ body { margin:0; background:#EEF2F8; color:#0E1A33; font:400 1.0625rem/1.65 "Atkinson Hyperlegible","Segoe UI",sans-serif; }
+ main { max-width: 46em; margin: 0 auto; padding: 32px 24px 80px; }
+ a { color:#1B4FC4; } a:focus-visible { outline:3px solid #2563EB; outline-offset:3px; }
+ h1, h2 { font-family:"Bricolage Grotesque","Segoe UI",sans-serif; letter-spacing:-0.02em; line-height:1.15; }
+ h1 { font-size: 2.4rem; margin: 28px 0 8px; } h2 { font-size: 1.45rem; margin-top: 40px; }
+ table { border-collapse: collapse; width: 100%; background:#fff; border-radius: 12px; overflow:hidden; font-size: .97rem; }
+ th, td { text-align:left; padding: 10px 14px; border-bottom: 1px solid #E3E9F3; vertical-align: top; }
+ th { background:#DCE4F2; } code { background:#fff; padding:1px 6px; border-radius:5px; }
+ .back { font-weight:700; text-decoration:none; }
+</style></head>
+<body><main><a class="back" href="index.html">Aziz Download Manager</a>
+<h1>Privacy policy</h1>
+<p><em>Aziz Download Manager (desktop app and browser extension). Last updated: 5 December 2026.</em></p>
+<p>Aziz Download Manager doesn't collect, store or sell any personal information. It has
+no accounts, no analytics, no ads and no tracking. The developer receives no data
+from your use of the app or the extension.</p>
+<h2>The browser extension</h2>
+<p>The extension's only job is to hand downloads from your browser to the Aziz
+Download Manager app <strong>on the same computer</strong>.</p>
+<p>When you start a download, or choose "Download … with Aziz", the extension reads:</p>
+<ul>
+<li>the download's web address and suggested file name;</li>
+<li>the page it came from (the "referrer");</li>
+<li>your browser's user-agent string;</li>
+<li>the cookies your browser holds <strong>for that download's website only</strong>, so files
+  behind a sign-in still download.</li>
+</ul>
+<p>It sends this information only to the Aziz app running on your own computer, at
+<code>http://127.0.0.1</code> (a local address that never leaves your machine). It sends
+nothing to the developer or to any other server.</p>
+<p>The extension stores its own settings (capture on/off, minimum file size, file
+types to skip, the app's port) in your browser's extension storage. If you're
+signed in to your browser, it may sync them between your devices.</p>
+<p><strong>Why it asks for each permission:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Downloads</td>
+<td>To notice when a download starts and hand it to the app instead</td>
+</tr>
+<tr>
+<td>Context menus</td>
+<td>For the "Download … with Aziz" right-click options</td>
+</tr>
+<tr>
+<td>Cookies</td>
+<td>So downloads that need you to be signed in keep working in the app</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>To remember the extension's settings</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>To tell you when the app isn't running</td>
+</tr>
+<tr>
+<td>Tabs <em>(GitHub version only)</em></td>
+<td>For "Download video on this page": the page's address is sent to the app</td>
+</tr>
+<tr>
+<td>Access to all websites</td>
+<td>Downloads can come from any website, and the app runs at 127.0.0.1</td>
+</tr>
+</tbody>
+</table>
+<h2>The desktop app</h2>
+<p>The app connects only to:</p>
+<ul>
+<li>the websites you download from (and, for torrents, other peers sharing the same
+  torrent, who can see your IP address, as with any torrent program);</li>
+<li><code>pypi.org</code>, about once a day, to check for updates to its video-site support
+  (yt-dlp). No personal data is sent; turn this off in Settings → Video sites;</li>
+<li><code>github.com</code>, only when YouTube requires newer solver scripts than those built in.</li>
+</ul>
+<p>Your download list and settings are stored only on your computer, in
+<code>%APPDATA%\AzizDM</code>. Uninstalling Aziz offers to delete them.</p>
+<h2>Contact</h2>
+<p>Questions about privacy: open an issue on the project's GitHub page.</p>
+</main></body></html>
