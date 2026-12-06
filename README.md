@@ -116,7 +116,7 @@ sudo apt install gcc-mingw-w64-x86-64 nsis zip unzip
 installer/build_windows.sh
 ```
 
-Pushing a tag like `v1.2.0` makes GitHub Actions build the installer and publish
+Pushing a tag like `v1.2.1` makes GitHub Actions build the installer and publish
 a release automatically (`.github/workflows/release.yml`).
 
 Tests:

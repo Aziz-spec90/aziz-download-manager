@@ -2,4 +2,4 @@
 
 APP_NAME = "Aziz Download Manager"
 APP_SHORT = "AzizDM"
-VERSION = "1.2.0"
+VERSION = "1.2.1"

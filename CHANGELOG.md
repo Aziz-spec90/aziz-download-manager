@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 (December 2026)
+
+**New**
+- New ADM logo for the app, installer, tray, browser extension and website.
+
 ## 1.2.0 (December 2026)
 
 **New**

@@ -12,11 +12,11 @@
    Deploy from a branch → Branch: `main`, folder `/docs` → Save**. After a minute it's
    live at `https://<your-username>.github.io/aziz-download-manager/`.
 
-## Publish a release (version 1.2.0)
+## Publish a release (version 1.2.1)
 
 1. On the repository page, click **Releases → Draft a new release**.
-2. **Choose a tag** → type `v1.2.0` → **Create new tag**.
-3. Title: `Aziz Download Manager 1.2.0`. Paste the contents of `RELEASE_NOTES.md`
+2. **Choose a tag** → type `v1.2.1` → **Create new tag**.
+3. Title: `Aziz Download Manager 1.2.1`. Paste the contents of `RELEASE_NOTES.md`
    into the description.
 4. Drag in these files: `AzizDM-Setup.exe`, `AzizDM-Portable.zip`,
    `AzizDM-Extension.zip`, `AzizDM-Extension-ChromeStore.zip`, `SHA256SUMS.txt`.
